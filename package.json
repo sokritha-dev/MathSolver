@@ -1,0 +1,21 @@
+{
+  "name": "math-solver-model-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compare AI models on reading Khmer + math exam pages into Pass 1 JSON",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "mock": "MOCK=1 node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0",
+    "@google/genai": "^1.30.0",
+    "dotenv": "^16.4.5",
+    "katex": "^0.16.11",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

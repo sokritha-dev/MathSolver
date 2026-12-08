@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Solver · Model test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kantumruy+Pro:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Model test · Pass 1 page reading</h1>
+    <p class="sub">Upload an exam PDF or page images, pick models, and compare their output page by page.</p>
+  </div>
+  <span id="mode" class="mode" hidden>MOCK mode — no real API calls</span>
+</header>
+
+<section class="controls">
+  <label class="file">
+    <span>1 · Exam file</span>
+    <input id="file" type="file" accept="application/pdf,image/png,image/jpeg" multiple>
+    <small id="fileinfo">PDF or PNG/JPG pages</small>
+  </label>
+
+  <div class="opts">
+    <label>Layout
+      <select id="layout">
+        <option value="questions_first">Questions first, then solutions</option>
+        <option value="mixed">Mixed</option>
+      </select>
+    </label>
+    <label>Page image
+      <select id="dpi">
+        <option value="110">110 dpi (smaller)</option>
+        <option value="150" selected>150 dpi (recommended)</option>
+        <option value="200">200 dpi (sharper, more tokens for Claude)</option>
+      </select>
+    </label>
+    <label>Pages
+      <input id="range" type="text" placeholder="all, or e.g. 1-3,6">
+    </label>
+  </div>
+
+  <div class="models">
+    <span>2 · Models &amp; API key</span>
+    <div id="models"></div>
+    <div class="keyopts">
+      <label><input id="showkeys" type="checkbox"> Show keys</label>
+      <label><input id="remember" type="checkbox"> Remember keys in this browser</label>
+    </div>
+    <small class="keyinfo">Keys go only to this local server, which passes them to the provider.</small>
+    <small id="keywarn" class="keywarn"></small>
+  </div>
+
+  <div class="go">
+    <button id="run" type="button" disabled>3 · Run</button>
+    <button id="download" type="button" disabled>Download results (JSON)</button>
+    <span id="progress"></span>
+  </div>
+</section>
+
+<section id="history">
+  <details>
+    <summary>History <span id="histcount"></span> <small id="savestate"></small></summary>
+    <div id="histlist"></div>
+  </details>
+</section>
+
+<section id="summary" hidden>
+  <h2>Summary</h2>
+  <table>
+    <thead><tr><th>Model</th><th>Pages done</th><th>Errors</th><th>Broken formulas</th><th>Unsure notes</th><th>Pieces</th><th>Input tokens</th><th>Output tokens</th><th>Thinking</th><th>Avg time</th><th>Cost</th><th>Cost / page</th><th>Checked</th><th>Accuracy</th></tr></thead>
+    <tbody id="sumbody"></tbody>
+  </table>
+  <p class="hint">Score accuracy by eye too: Khmer spelling, labels (I · ក), question ↔ solution, and figure boxes. Broken formulas = a $…$ that KaTeX cannot render. Accuracy = pieces marked ✓ ÷ (pieces checked + pieces the model missed).</p>
+</section>
+
+<section id="pages"></section>
+
+<script src="/vendor/katex.min.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
